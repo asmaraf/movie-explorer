@@ -2,7 +2,7 @@
 
 A modern, cinema-grade, fully responsive Movie Explorer web application built with **React**, **Tailwind CSS**, **React Router**, and the **TVMaze API**.
 
-![MovieExplorer Preview](https://images.unsplash.com/photo-1517604931442-7e0c8ed2963c?auto=format&fit=crop&w=1200&q=80)
+![MovieExplorer Preview](./screenshot.png)
 
 ---
 
