@@ -1,0 +1,53 @@
+/**
+ * Strips HTML tags from raw TVMaze summaries
+ * @param {string} html 
+ * @returns {string}
+ */
+export function stripHtmlTags(html) {
+  if (!html) return 'No description available.';
+  // Strip tags and decode basic entities
+  return html
+    .replace(/<[^>]*>/g, '')
+    .replace(/&amp;/g, '&')
+    .replace(/&lt;/g, '<')
+    .replace(/&gt;/g, '>')
+    .replace(/&quot;/g, '"')
+    .replace(/&#39;/g, "'")
+    .replace(/&nbsp;/g, ' ')
+    .trim();
+}
+
+/**
+ * Extracts release year from premiere date string (YYYY-MM-DD)
+ * @param {string} dateStr 
+ * @returns {string}
+ */
+export function extractYear(dateStr) {
+  if (!dateStr) return 'N/A';
+  const year = dateStr.slice(0, 4);
+  return isNaN(year) ? 'N/A' : year;
+}
+
+/**
+ * Formats rating as "⭐ 8.5" or "⭐ N/A"
+ * @param {number|null} rating 
+ * @returns {string}
+ */
+export function formatRating(rating) {
+  if (rating === null || rating === undefined || rating === '') {
+    return 'N/A';
+  }
+  return `⭐ ${Number(rating).toFixed(1)}`;
+}
+
+/**
+ * Safely truncates text
+ * @param {string} text 
+ * @param {number} maxLen 
+ * @returns {string}
+ */
+export function truncateText(text, maxLen = 120) {
+  if (!text) return '';
+  if (text.length <= maxLen) return text;
+  return text.slice(0, maxLen).trim() + '...';
+}
