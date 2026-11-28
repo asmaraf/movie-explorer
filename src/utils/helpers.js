@@ -51,3 +51,14 @@ export function truncateText(text, maxLen = 120) {
   if (text.length <= maxLen) return text;
   return text.slice(0, maxLen).trim() + '...';
 }
+
+/**
+ * Formats runtime into a readable string (e.g. "60 mins" or "N/A")
+ * @param {number|string|null|undefined} minutes 
+ * @returns {string}
+ */
+export function formatRuntime(minutes) {
+  if (!minutes || isNaN(Number(minutes))) return 'N/A';
+  return `${minutes} mins`;
+}
+

@@ -1,6 +1,6 @@
 import React, { useEffect } from 'react';
 import { X, Star, Calendar, Globe, Clock, Tv, Film, ExternalLink, ShieldCheck } from 'lucide-react';
-import { stripHtmlTags, extractYear, formatRating } from '../utils/helpers';
+import { stripHtmlTags, extractYear, formatRating, formatRuntime } from '../utils/helpers';
 
 /**
  * MovieModal Component
@@ -175,7 +175,7 @@ export default function MovieModal({ show, onClose }) {
                   <div>
                     <span className="block text-slate-500 text-[11px] uppercase tracking-wider">Runtime</span>
                     <span className="font-medium text-white">
-                      {show.averageRuntime || show.runtime ? `${show.averageRuntime || show.runtime} mins` : 'N/A'}
+                      {formatRuntime(show.averageRuntime || show.runtime)}
                     </span>
                   </div>
                 </div>

@@ -32,6 +32,9 @@ A modern, cinema-grade, fully responsive Movie Explorer web application built wi
   - Mobile slide-out drawer menu with hamburger toggle.
 - **Footer**:
   - App brand, copyright (`© 2026 MovieExplorer`), and social links.
+- **Accessibility & Shortcuts**:
+  - Press `Escape` key or click outside to dismiss the movie details dialog.
+  - Keyboard-accessible interactive controls and smooth transitions.
 
 ---
 
