@@ -45,7 +45,7 @@ export default function Footer() {
           <div className="flex flex-col sm:flex-row items-center gap-4 text-center sm:text-right">
             <div className="flex items-center gap-3">
               <a
-                href="https://github.com"
+                href="https://github.com/asmaraf/movie-explorer"
                 target="_blank"
                 rel="noreferrer"
                 aria-label="GitHub repository"

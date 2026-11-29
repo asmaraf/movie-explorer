@@ -44,3 +44,22 @@ export async function searchShows(query) {
     throw error;
   }
 }
+
+/**
+ * Fetch a single show by its TVMaze ID
+ * @param {number|string} id 
+ * @returns {Promise<Object>} Show object
+ */
+export async function fetchShowById(id) {
+  try {
+    const response = await fetch(`${BASE_URL}/shows/${id}`);
+    if (!response.ok) {
+      throw new Error(`Failed to fetch show with ID ${id} (${response.status}: ${response.statusText})`);
+    }
+    return await response.json();
+  } catch (error) {
+    console.error(`Error in fetchShowById for ID ${id}:`, error);
+    throw error;
+  }
+}
+
