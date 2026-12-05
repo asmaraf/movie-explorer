@@ -32,6 +32,11 @@ export default function SearchBar({
             type="text"
             value={query}
             onChange={(e) => onChange(e.target.value)}
+            onKeyDown={(e) => {
+              if (e.key === 'Escape' && query) {
+                onClear();
+              }
+            }}
             placeholder="Search for a movie or TV show (e.g. Batman, Friends, Witcher)..."
             className="w-full pl-12 pr-12 py-3.5 sm:py-4 rounded-2xl bg-cinema-900/90 border border-white/10 text-white placeholder-slate-400 text-sm sm:text-base shadow-xl shadow-black/40 focus:outline-none focus:border-neon-cyan focus:ring-2 focus:ring-neon-cyan/40 transition-all"
             autoComplete="off"
@@ -42,6 +47,7 @@ export default function SearchBar({
           {query && (
             <button
               id="clear-search-btn"
+              type="button"
               onClick={onClear}
               className="absolute inset-y-0 right-0 pr-4 flex items-center text-slate-400 hover:text-white transition-colors"
               aria-label="Clear search"

@@ -13,10 +13,21 @@ export default function MovieCard({ show, onSelect }) {
   const rating = show.rating?.average ? Number(show.rating.average).toFixed(1) : 'N/A';
   const genres = show.genres || [];
 
+  const handleKeyDown = (e) => {
+    if (e.key === 'Enter' || e.key === ' ') {
+      e.preventDefault();
+      onSelect(show);
+    }
+  };
+
   return (
     <div
+      role="button"
+      tabIndex={0}
       onClick={() => onSelect(show)}
-      className="group glass-card rounded-2xl overflow-hidden flex flex-col transition-all duration-300 ease-out hover:-translate-y-2.5 hover:shadow-[0_20px_40px_-12px_rgba(6,182,212,0.25)] hover:border-neon-cyan/50 border border-white/10 relative cursor-pointer select-none"
+      onKeyDown={handleKeyDown}
+      aria-label={`View details for ${show.name}`}
+      className="group glass-card rounded-2xl overflow-hidden flex flex-col transition-all duration-300 ease-out hover:-translate-y-2.5 hover:shadow-[0_20px_40px_-12px_rgba(6,182,212,0.25)] hover:border-neon-cyan/50 focus:outline-none focus:ring-2 focus:ring-neon-cyan/60 border border-white/10 relative cursor-pointer select-none"
     >
       
       {/* Poster Image or Fallback Placeholder */}
