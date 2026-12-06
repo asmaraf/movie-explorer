@@ -2,7 +2,11 @@ import React from 'react';
 
 export default function SkeletonCard() {
   return (
-    <div className="glass-card rounded-2xl overflow-hidden flex flex-col border border-white/5 animate-pulse">
+    <div
+      aria-hidden="true"
+      role="presentation"
+      className="glass-card rounded-2xl overflow-hidden flex flex-col border border-white/5 animate-pulse"
+    >
       {/* Poster Skeleton */}
       <div className="relative aspect-[2/3] w-full bg-slate-800/80 animate-shimmer" />
 
