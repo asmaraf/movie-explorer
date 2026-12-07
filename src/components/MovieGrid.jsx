@@ -1,4 +1,4 @@
-import React, { useState, useMemo } from 'react';
+import React, { useState, useMemo, useEffect } from 'react';
 import MovieCard from './MovieCard';
 import SkeletonCard from './SkeletonCard';
 import { Film, AlertCircle, RefreshCw, Filter } from 'lucide-react';
@@ -17,6 +17,11 @@ export default function MovieGrid({
   query,
 }) {
   const [selectedGenre, setSelectedGenre] = useState('All');
+
+  // Reset genre filter when search query changes
+  useEffect(() => {
+    setSelectedGenre('All');
+  }, [query]);
 
   // Extract unique genres for quick filter pill bar
   const availableGenres = useMemo(() => {
@@ -67,6 +72,7 @@ export default function MovieGrid({
           {error.message || 'An unexpected error occurred while communicating with the TVMaze API.'}
         </p>
         <button
+          type="button"
           onClick={onRetry}
           id="retry-btn"
           className="inline-flex items-center gap-2 px-6 py-3 rounded-xl font-bold text-white bg-gradient-to-r from-cyan-500 to-violet-600 hover:from-cyan-400 hover:to-violet-500 shadow-glow-cyan transition-all"
@@ -92,6 +98,7 @@ export default function MovieGrid({
         </p>
         {onClearSearch && (
           <button
+            type="button"
             onClick={onClearSearch}
             id="empty-clear-btn"
             className="px-6 py-3 rounded-xl font-bold text-white bg-slate-800 hover:bg-slate-700 border border-white/10 transition-colors"
