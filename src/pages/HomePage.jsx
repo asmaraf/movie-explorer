@@ -86,7 +86,7 @@ export default function HomePage() {
                 <SkeletonCard key={idx} />
               ))}
             </div>
-          ) : (
+          ) : featuredShows.length > 0 ? (
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-8 py-2">
               {featuredShows.map((show) => (
                 <MovieCard
@@ -95,6 +95,13 @@ export default function HomePage() {
                   onSelect={(s) => setSelectedShow(s)}
                 />
               ))}
+            </div>
+          ) : (
+            <div className="py-12 text-center rounded-2xl bg-white/5 border border-white/10">
+              <Film className="w-10 h-10 text-slate-500 mx-auto mb-3" />
+              <p className="text-slate-400 text-sm">
+                Featured highlights are temporarily unavailable. Browse all titles instead.
+              </p>
             </div>
           )}
 

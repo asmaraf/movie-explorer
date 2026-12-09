@@ -17,6 +17,18 @@ export default function MovieListingPage() {
   // Cache default shows so returning to empty search doesn't refetch unnecessarily
   const defaultShowsRef = useRef(null);
 
+  // Keep page title synced with active search query
+  useEffect(() => {
+    const trimmed = debouncedQuery.trim();
+    document.title = trimmed
+      ? `"${trimmed}" — Search | MovieExplorer`
+      : 'Browse Movies & Shows | MovieExplorer';
+
+    return () => {
+      document.title = 'MovieExplorer | Discover Your Next Favorite Show';
+    };
+  }, [debouncedQuery]);
+
   // Debounce query input by 350ms
   useEffect(() => {
     const handler = setTimeout(() => {
