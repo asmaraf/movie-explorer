@@ -1,6 +1,6 @@
 import React, { useEffect } from 'react';
 import { X, Star, Calendar, Globe, Clock, Tv, Film, ExternalLink, ShieldCheck } from 'lucide-react';
-import { stripHtmlTags, extractYear, formatRating, formatRuntime } from '../utils/helpers';
+import { stripHtmlTags, extractYear, formatRating, formatRuntime, formatDate } from '../utils/helpers';
 
 /**
  * MovieModal Component
@@ -166,7 +166,7 @@ export default function MovieModal({ show, onClose }) {
                   <Calendar className="w-4 h-4 text-neon-magenta shrink-0" />
                   <div>
                     <span className="block text-slate-500 text-[11px] uppercase tracking-wider">Premiered</span>
-                    <span className="font-medium text-white">{show.premiered || 'N/A'}</span>
+                    <span className="font-medium text-white">{formatDate(show.premiered)}</span>
                   </div>
                 </div>
 

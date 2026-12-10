@@ -62,3 +62,19 @@ export function formatRuntime(minutes) {
   return `${minutes} mins`;
 }
 
+/**
+ * Formats an ISO date string (YYYY-MM-DD) into a readable date (e.g. "Sep 22, 1994")
+ * @param {string|null|undefined} dateStr
+ * @returns {string}
+ */
+export function formatDate(dateStr) {
+  if (!dateStr) return 'N/A';
+  const parsed = new Date(dateStr);
+  if (isNaN(parsed.getTime())) return dateStr;
+  return parsed.toLocaleDateString('en-US', {
+    year: 'numeric',
+    month: 'short',
+    day: 'numeric',
+  });
+}
+
