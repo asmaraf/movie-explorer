@@ -1,6 +1,6 @@
 import React from 'react';
 import { Star, Calendar, Info, Film } from 'lucide-react';
-import { extractYear, formatRating } from '../utils/helpers';
+import { extractYear } from '../utils/helpers';
 
 /**
  * MovieCard Component

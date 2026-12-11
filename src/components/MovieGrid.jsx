@@ -123,6 +123,8 @@ export default function MovieGrid({
           {availableGenres.slice(0, 10).map((genre) => (
             <button
               key={genre}
+              type="button"
+              aria-pressed={selectedGenre === genre}
               onClick={() => setSelectedGenre(genre)}
               className={`shrink-0 px-3.5 py-1.5 rounded-full text-xs font-semibold transition-all ${
                 selectedGenre === genre
