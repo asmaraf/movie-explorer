@@ -1,6 +1,6 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { Clapperboard, Github, Twitter, Heart, Film } from 'lucide-react';
+import { Clapperboard, Github, Twitter } from 'lucide-react';
 
 export default function Footer() {
   return (
